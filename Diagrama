@@ -1,0 +1,39 @@
+graph TD
+    %% --- LEADERSHIP ---
+    A[FAMILY BOARD & CEO]
+
+    %% --- THE ESTABLISHED BUSINESS ---
+    subgraph "MUEBLES SUNNIES (Parent Company - The Infrastructure)"
+    style B fill:#eee,stroke:#333,stroke-width:2px
+    B[Core Retail Operations]
+    B_HR[Shared Services: Finance, Legal, RFC]
+    B_WH[Warehouse & Inventory Leadership]
+    B --> B_HR
+    B --> B_WH
+    end
+
+    %% --- THE NEW VENTURE ---
+    subgraph "SUNNIES | WHITE (Internal Venture - The Agile Team)"
+    style C fill:#f9f,stroke:#333,stroke-width:4px
+    C[Venture Lead / Founder]
+    C_SALES[Sales & Client Consultancy]
+    C_PROJ[Project Coordination]
+    C --> C_SALES
+    C --> C_PROJ
+    end
+
+    %% --- REPORTING LINES (Solid Arrows) ---
+    A == Direct Reporting & Strategy ==> C
+    A --> B
+
+    %% --- RESOURCE LEVERAGING LINES (Dotted Arrows) ---
+    %% How the venture uses the parent company
+    C -. Invoicing & Compliance .-> B_HR
+    C_PROJ -. Inventory Reservation & Logistics Coord .-> B_WH
+
+    %% --- EXTERNAL PARTNERS ---
+    D_INSTALL[Specialized White-Glove Installers]
+    D_REAL[Luxury Real Estate Partners]
+
+    C_PROJ -- Manages Quality On-Site --> D_INSTALL
+    C_SALES -- Acquires Leads From --> D_REAL
